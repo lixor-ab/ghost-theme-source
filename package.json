@@ -1,5 +1,5 @@
 {
-    "name": "source",
+    "name": "lixor-source",
     "description": "A default theme for the Ghost publishing platform",
     "demo": "https://source.ghost.io",
     "version": "1.5.0",
@@ -52,7 +52,7 @@
         "gulp-livereload": "4.0.2",
         "gulp-postcss": "10.0.0",
         "gulp-uglify": "3.0.2",
-        "gulp-zip": "6.1.0",
+        "gulp-zip": "5.1.0",
         "inquirer": "13.2.2",
         "postcss": "8.5.6",
         "postcss-easy-import": "4.0.0",
@@ -96,13 +96,14 @@
             },
             "site_background_color": {
                 "type": "color",
-                "default": "#ffffff"
+                "default": "#EAE7DF"
             },
             "header_and_footer_color": {
                 "type": "select",
                 "options": [
                     "Background color",
-                    "Accent color"
+                    "Accent color",
+                    "Contrast color"
                 ],
                 "default": "Background color"
             },
@@ -122,14 +123,6 @@
                     "Elegant serif"
                 ],
                 "default": "Modern sans-serif"
-            },
-            "signup_heading": {
-                "type": "text",
-                "description": "Used in your footer across your theme, defaults to site title when empty"
-            },
-            "signup_subheading": {
-                "type": "text",
-                "description": "Defaults to site description when empty"
             },
             "header_style": {
                 "type": "select",
@@ -188,6 +181,11 @@
                 "default": true,
                 "group": "homepage"
             },
+            "show_reading_time": {
+                "type": "boolean",
+                "default": true,
+                "group": "homepage"
+            },
             "show_publication_info_sidebar": {
                 "type": "boolean",
                 "default": false,
@@ -207,6 +205,10 @@
                 "type": "boolean",
                 "default": true,
                 "group": "post"
+            },
+            "footer_info_text": {
+                "type": "text",
+                "description": "Defaults to empty"
             }
         }
     },
