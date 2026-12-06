@@ -62,13 +62,42 @@ production stylesheet in assets/built/screen.css
     --color-secondary-text: rgb(0 0 0 / 0.55);
     --color-border: rgb(0 0 0 / 0.08);
     --color-dark-border: rgb(0 0 0 / 0.55);
+    /*
     --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
     --font-serif: "EB Garamond", Georgia, Times, serif;
     --font-serif-alt: Georgia, Times, serif;
     --font-mono: "JetBrains Mono", Menlo, Consolas, Monaco, "Liberation Mono", "Lucida Console", monospace;
+    */
     --container-width: 1320px;
     --container-gap: clamp(24px, 1.7032rem + 1.9355vw, 48px);
     --grid-gap: 42px;
+
+    /* lixor brand colors */
+    --lixor-cream: #EAE7DF;
+    --lixor-cream-card: #F4EFDD;
+    --lixor-ink: #303133;
+    --lixor-ink-soft: #5A5B5E;
+    --lixor-ink-ghost: #777779;
+    --lixor-near-black: #1A1A1A;
+    --lixor-white: #FDFAF5;
+    --lixor-cream-soft: #F4EFDD;
+    --lixor-pink: #EB5478;
+    --lixor-lavender: #B8A0F0;
+    --lixor-lavender-light: #E3DAFC;
+    --lixor-lavender-on-dark: #CABFF6;
+    --lixor-lavender-deep: #7A63C8;
+    --lixor-color-contrast: #1A1A1A;
+
+    --color-primary-text: #303133;
+
+    --font-sans: 'Lato', system-ui, sans-serif;
+    --font-serif: 'Fraunces', Georgia, serif;
+    --font-serif-alt: 'Fraunces', Georgia, serif; /* not sure where it's used */
+
+    /* hack for now to get serif heading */
+    --gh-font-heading: 'Fraunces', Georgia, serif;
+
+    --font-mono: "JetBrains Mono", Menlo, Consolas, Monaco, "Liberation Mono", "Lucida Console", monospace;
 }
 
 :root.has-light-text,
@@ -78,6 +107,259 @@ production stylesheet in assets/built/screen.css
     --color-secondary-text: rgb(255 255 255 / 0.64);
     --color-border: rgb(255 255 255 / 0.15);
     --color-dark-border: rgb(255 255 255 / 0.5);
+}
+
+:is(.gh-navigation, .gh-footer).has-contrast-color {
+    --color-lighter-gray: rgba(255, 255, 255, 0.1);
+    --color-darker-gray: #FDFAF5;
+    --color-secondary-text: rgba(255, 255, 255, 0.52);
+    --color-border: rgba(255, 255, 255, 0.07);
+    --color-dark-border: rgba(255, 255, 255, 0.5);
+    color: #FDFAF5;
+}
+
+
+/* Phosphor Icons — phi alias for brand system compatibility */
+.phi {
+    font-family: "Phosphor-Light" !important;
+    speak: never;
+    font-style: normal;
+    font-weight: normal;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+.phi-books::before     { content: "\e758"; }
+.phi-lightbulb::before { content: "\e2dc"; }
+.phi-info::before      { content: "\e2ce"; }
+.phi-warning::before   { content: "\e4e0"; }
+.phi-envelope::before  { content: "\e218"; }
+.phi-star::before      { content: "\e46a"; }
+.phi-clock::before     { content: "\e19a"; }
+.phi-chalkboard::before { content: "\e5fc"; }
+
+/* Eyebrow label */
+.eyebrow {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 1.2rem;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--lixor-ink-ghost);
+    margin-bottom: 6px;
+}
+
+:is(.gh-navigation, .gh-footer, .hero-signup) .eyebrow {
+    color: rgba(255, 255, 255, 0.25);
+}
+
+/* Lixor callout cards */
+.lixor-callout-card {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+    background: var(--lixor-cream-soft);
+    border-radius: 8px;
+    padding: 28px 32px;
+    margin: 32px 0;
+}
+
+.lixor-callout-card .phi {
+    font-size: 64px;
+    color: var(--lixor-pink);
+    flex-shrink: 0;
+}
+
+
+.lixor-callout-content {
+    font-size: 1.5rem;
+    line-height: 1.7;
+    color: var(--color-primary-text);
+}
+
+.lixor-callout-content ul {
+    margin-top: 8px;
+    padding-left: 1.2em;
+}
+
+.lixor-callout-content li {
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.lixor-callout-card a {
+    color: var(--color-primary-text);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--lixor-lavender-deep);
+    text-underline-offset: 3px;
+}
+
+/* Kit embed form — static HTML, styled here */
+.hero-kit-embed .formkit-input {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    color: var(--lixor-white);
+    font-family: var(--font-sans);
+    font-size: 1.6rem;
+    padding: 12px 16px;
+    width: 100%;
+    transition: border-color 200ms ease;
+}
+
+.hero-kit-embed .formkit-input::placeholder {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.hero-kit-embed .formkit-input:focus {
+    outline: none;
+    border-color: var(--lixor-lavender);
+}
+
+.hero-kit-embed .formkit-submit {
+    background-color: var(--lixor-lavender);
+    border: none;
+    border-radius: 6px;
+    color: var(--lixor-ink);
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 1.6rem;
+    font-weight: 700;
+    padding: 12px 24px;
+    position: relative;
+    transition: background-color 200ms ease;
+    width: 100%;
+}
+
+.hero-kit-embed .formkit-submit:hover {
+    background-color: var(--lixor-lavender-deep);
+    color: var(--lixor-white);
+}
+
+.hero-kit-embed {
+    margin-top: 32px;
+    margin-bottom: 12px;
+}
+
+.hero-kit-embed .formkit-form {
+    max-width: 700px;
+}
+
+.hero-kit-embed .formkit-fields {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+
+.hero-kit-embed .formkit-field {
+    flex: 1 1 auto;
+    margin-bottom: 0;
+}
+
+.hero-kit-embed .formkit-submit {
+    flex: 0 0 auto;
+    width: auto;
+    margin-bottom: 0;
+}
+
+@media (max-width: 500px) {
+    .hero-kit-embed .formkit-fields {
+        flex-wrap: wrap;
+    }
+    .hero-kit-embed .formkit-field,
+    .hero-kit-embed .formkit-submit {
+        flex: 1 0 100%;
+        margin-bottom: 8px;
+    }
+}
+
+.hero-kit-embed .formkit-alert-error {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 8px;
+    color: var(--lixor-pink);
+    font-size: 1.4rem;
+}
+
+/* Kit inline embed — light background (page context) */
+.page-kit-embed .formkit-form {
+    max-width: 700px;
+}
+
+.page-kit-embed .formkit-fields {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+
+.page-kit-embed .formkit-field {
+    flex: 1 1 auto;
+    margin-bottom: 0;
+}
+
+.page-kit-embed .formkit-input {
+    background: var(--lixor-white);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 6px;
+    color: var(--lixor-ink);
+    font-family: var(--font-sans);
+    font-size: 1.6rem;
+    padding: 12px 16px;
+    width: 100%;
+    transition: border-color 200ms ease;
+}
+
+.page-kit-embed .formkit-input::placeholder {
+    color: var(--lixor-ink-ghost);
+}
+
+.page-kit-embed .formkit-input:focus {
+    outline: none;
+    border-color: var(--lixor-lavender);
+}
+
+.page-kit-embed .formkit-submit {
+    background-color: var(--lixor-lavender);
+    border: none;
+    border-radius: 6px;
+    color: var(--lixor-ink);
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 1.6rem;
+    font-weight: 700;
+    padding: 12px 24px;
+    position: relative;
+    transition: background-color 200ms ease;
+    flex: 0 0 auto;
+    margin-bottom: 0;
+}
+
+.page-kit-embed .formkit-submit:hover {
+    background-color: var(--lixor-lavender-deep);
+    color: var(--lixor-white);
+}
+
+.page-kit-embed .formkit-alert-error {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 8px;
+    color: var(--lixor-pink);
+    font-size: 1.4rem;
+}
+
+@media (max-width: 500px) {
+    .page-kit-embed .formkit-fields {
+        flex-wrap: wrap;
+    }
+    .page-kit-embed .formkit-field,
+    .page-kit-embed .formkit-submit {
+        flex: 1 0 100%;
+        margin-bottom: 8px;
+    }
 }
 
 /* 2. Fonts
@@ -98,6 +380,8 @@ production stylesheet in assets/built/screen.css
 
 html {
     font-size: 62.5%;
+    /* same color as top-nav */
+    background-color: var(--lixor-near-black);
 }
 
 body {
@@ -138,12 +422,40 @@ sub, sup {
 body {
     font-family: var(--gh-font-body, var(--font-sans));
     font-size: 1.6rem;
-    background-color: var(--background-color);
+    background-color: var(--lixor-cream);
     color: var(--color-primary-text);
+
+    /* background-color: var(--lixor-color-contrast);
+    background-image: linear-gradient(
+        to bottom,
+        var(--lixor-color-contrast) 0px,
+        var(--lixor-color-contrast) 80px,
+        var(--lixor-cream) 80px
+      ); */
 }
 
 h1, h2, h3, h4, h5, h6 {
     font-family: var(--gh-font-heading, var(--font-sans));
+}
+
+h1 {
+    font-size: 3.6rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+}
+
+h2 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+h3 {
+    font-size: 2.2rem;
+    font-weight: 500;
+    line-height: 1.25;
 }
 
 a {
@@ -374,8 +686,10 @@ body[class*=" gh-font-heading"]:not(.gh-font-heading-fira-sans):not(.gh-font-hea
 }
 
 .gh-outer {
-    padding: 0 max(4vmin, 20px);
+    padding-left: max(4vmin, 20px, env(safe-area-inset-left));
+    padding-right: max(4vmin, 20px, env(safe-area-inset-right));
 }
+
 
 .gh-outer .gh-outer {
     padding: 0;
@@ -499,6 +813,10 @@ body[class*=" gh-font-heading"]:not(.gh-font-heading-fira-sans):not(.gh-font-hea
     background-color: var(--ghost-accent-color);
 }
 
+.gh-navigation.has-contrast-color .gh-navigation-actions {
+    background-color: var(--lixor-color-contrast);
+}
+
 .gh-navigation-members {
     display: flex;
     gap: 20px;
@@ -546,6 +864,10 @@ body[class*=" gh-font-heading"]:not(.gh-font-heading-fira-sans):not(.gh-font-hea
 
 .gh-navigation.has-accent-color {
     background-color: var(--ghost-accent-color);
+}
+
+.gh-navigation.has-contrast-color {
+    background-color: var(--lixor-color-contrast);
 }
 
 .gh-navigation.has-accent-color .gh-button {
@@ -932,10 +1254,22 @@ Search                         LOGO                    Login Subscribe
 
 .gh-card-tag {
     display: none;
-    margin-bottom: 4px;
-    font-size: 1.2rem;
-    font-weight: 500;
-    letter-spacing: 0.01em;
+    margin-bottom: 8px;
+}
+
+.gh-container .gh-card .gh-card-tag {
+    display: inline-block;
+}
+
+:is(.gh-card-tag, .gh-article-tag) {
+    padding: 0.3rem 1rem;
+    border-radius: 100px;
+    background: var(--lixor-lavender-light);
+    color: var(--lixor-ink);
+    border: 1px solid rgba(122, 99, 200, 0.2);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
 }
 
@@ -947,7 +1281,9 @@ Search                         LOGO                    Login Subscribe
 }
 
 .gh-card-link:hover .gh-card-title {
-    opacity: 0.8;
+    text-decoration: underline;
+    text-decoration-color: var(--lixor-lavender);
+    text-underline-offset: 3px;
 }
 
 .gh-card-excerpt {
@@ -983,7 +1319,9 @@ Search                         LOGO                    Login Subscribe
     margin-top: 8px;
 }
 
-.gh-card-author + .gh-card-date::before {
+.gh-card-author + .gh-card-date::before,
+.gh-card-author + .gh-card-reading-time::before,
+.gh-card-date + .gh-card-reading-time::before {
     content: "—";
     margin-right: 4px;
 }
@@ -1372,9 +1710,9 @@ Search                         LOGO                    Login Subscribe
 }
 
 .gh-header.is-classic .gh-header-title {
-    font-size: calc(clamp(3rem, 1.82vw + 2.27rem, 4.6rem) * var(--factor, 1));
+    font-size: 4.8rem;
     line-height: 1.1;
-    letter-spacing: -0.028em;
+    letter-spacing: -0.025em;
 }
 
 .gh-header.is-classic.has-image {
@@ -1447,6 +1785,61 @@ Search                         LOGO                    Login Subscribe
     font-size: 1.8rem;
     line-height: 1.4;
     letter-spacing: -0.015em;
+}
+
+.hero-signup {
+    --color-secondary-text: rgba(255, 255, 255, 0.52);
+    background-color: var(--lixor-near-black);
+    color: var(--color-secondary-text);
+    padding-block-start: 40px;
+    padding-block-end: 64px;
+}
+
+.hero-signup :is(h1, h2, h3) {
+    color: var(--lixor-white);
+}
+
+.hero-signup p {
+    margin-top: 12px;
+}
+
+.hero-signup .gh-inner {
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    column-gap: var(--grid-gap);
+}
+
+.hero-signup .gh-inner > * {
+    grid-column: 3 / span 10;
+}
+
+
+@media (max-width: 1199px) {
+    .hero-signup .gh-inner > * {
+        grid-column: 1 / span 12;
+    }
+
+
+}
+
+@media (max-width: 991px) {
+    .hero-signup .gh-inner {
+        display: block;
+    }
+}
+
+.hero-signup h1 {
+    font-size: 4.8rem;
+}
+
+.hero-signup h1 em {
+    color: var(--lixor-pink);
+}
+
+
+.hero-signup .caption {
+    font-size: 1.25rem;
+    color: var(--color-secondary-text);
 }
 
 /* 10. Featured posts
@@ -1759,12 +2152,18 @@ Search                         LOGO                    Login Subscribe
 
 @media (max-width: 767px) {
     .gh-container.is-list .gh-card-link {
-        flex-direction: column;
-        align-items: flex-start;
+        flex-direction: row;
+        align-items: center;
+        gap: 16px;
     }
 
     .gh-container.is-list .gh-card-image {
-        width: 100%;
+        width: 96px;
+        aspect-ratio: 1 / 1;
+    }
+
+    .gh-container.is-list .gh-card-excerpt {
+        display: none;
     }
 }
 
@@ -1966,6 +2365,8 @@ Search                         LOGO                    Login Subscribe
 
 .gh-article {
     --container-width: 1120px;
+    /* override - fix iPhone double tap to zoom when margins are "too wide" + it's the same as home */
+    --container-gap: max(4vmin, 20px);
 
     word-break: break-word;
 }
@@ -1974,19 +2375,22 @@ Search                         LOGO                    Login Subscribe
     margin: clamp(40px, 3.64vw + 25.45px, 72px) 0 40px;
 }
 
-.gh-article-tag {
+.gh-article-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
     margin-bottom: 12px;
-    font-size: 1.3rem;
-    font-weight: 500;
-    letter-spacing: 0.01em;
-    text-transform: uppercase;
-    color: var(--ghost-accent-color);
+    justify-self: start;
+}
+
+.gh-article-tag {
+    display: inline-block;
 }
 
 .gh-article-title {
-    font-size: calc(clamp(3.4rem, 1.36vw + 2.85rem, 4.6rem) * var(--factor, 1));
+    font-size: 3.6rem;
     line-height: 1.1;
-    letter-spacing: -0.022em;
+    letter-spacing: -0.025em;
 }
 
 .gh-article-excerpt {
@@ -2062,7 +2466,8 @@ Search                         LOGO                    Login Subscribe
 }
 
 .gh-article-image {
-    grid-column: wide;
+    /* keeping them aligned with text */
+    /* grid-column: wide; */
     margin-top: 40px;
 }
 
@@ -2165,8 +2570,11 @@ unless a heading is the very first element in the post content */
 }
 
 .gh-content a {
-    color: var(--ghost-accent-color);
+    color: var(--color-primary-text);
+    font-weight: 700;
     text-decoration: underline;
+    text-decoration-color: var(--lixor-lavender);
+    text-underline-offset: 3px;
 }
 
 .gh-content .kg-callout-card .kg-callout-text,
@@ -2748,6 +3156,10 @@ body[class*=" gh-font-heading"]:not(.gh-font-heading-fira-sans):not(.gh-font-hea
     background-color: var(--ghost-accent-color);
 }
 
+.gh-footer.has-contrast-color {
+    background-color: var(--lixor-color-contrast);
+}
+
 .gh-footer.has-accent-color .gh-footer-bar {
     border-top: 0;
 }
@@ -2761,10 +3173,12 @@ body[class*=" gh-font-heading"]:not(.gh-font-heading-fira-sans):not(.gh-font-hea
 
 .gh-footer-bar {
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    /* we only have secondary nav - so just auto */
+    grid-template-columns: auto;
     align-items: center;
     column-gap: 32px;
-    margin-bottom: 100px;
+    /* margin-bottom: 100px; */
+    margin-bottom: 40px;
     padding-block: 28px;
     font-weight: 550;
     border-block: 1px solid var(--color-border);
@@ -2791,6 +3205,18 @@ body[class*=" gh-font-heading"]:not(.gh-font-heading-fira-sans):not(.gh-font-hea
     margin: 0;
     padding: 0;
     list-style-type: none;
+}
+
+.gh-footer-menu a[href*="linkedin"] {
+    display: inline-block;
+    width: 21px;
+    height: 21px;
+    font-size: 0;
+    vertical-align: text-bottom; /* middle might be more reasonable - but this aligns better with text in logo + text in nav */
+    background-image: url("data:image/svg+xml,<svg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M22.2 0H1.8C1.32261 0 0.864773 0.18964 0.527213 0.527213C0.18964 0.864773 0 1.32261 0 1.8V22.2C0 22.6773 0.18964 23.1352 0.527213 23.4728C0.864773 23.8104 1.32261 24 1.8 24H22.2C22.6773 24 23.1352 23.8104 23.4728 23.4728C23.8104 23.1352 24 22.6773 24 22.2V1.8C24 1.32261 23.8104 0.864773 23.4728 0.527213C23.1352 0.18964 22.6773 0 22.2 0ZM7.2 20.4H3.6V9.6H7.2V20.4ZM5.4 7.5C4.98741 7.48821 4.58747 7.35509 4.25011 7.11729C3.91275 6.87949 3.65293 6.54755 3.50316 6.16293C3.35337 5.77832 3.32025 5.35809 3.40793 4.95476C3.4956 4.55144 3.7002 4.18288 3.99613 3.89517C4.29208 3.60745 4.66624 3.41332 5.07188 3.33704C5.47752 3.26075 5.89664 3.30569 6.27688 3.46625C6.65712 3.6268 6.98163 3.89585 7.20983 4.23977C7.43804 4.58371 7.55983 4.98725 7.56 5.4C7.55052 5.96441 7.318 6.50213 6.91327 6.89564C6.50852 7.28913 5.96447 7.50643 5.4 7.5ZM20.4 20.4H16.8V14.712C16.8 13.008 16.08 12.396 15.144 12.396C14.8696 12.4143 14.6015 12.4865 14.3551 12.6088C14.1087 12.7309 13.8888 12.9007 13.7081 13.108C13.5276 13.3155 13.3896 13.5565 13.3024 13.8173C13.2152 14.0781 13.1804 14.3536 13.2 14.628C13.194 14.6839 13.194 14.7401 13.2 14.796V20.4H9.6V9.6H13.08V11.16C13.4311 10.626 13.9133 10.1911 14.4807 9.89693C15.048 9.6028 15.6813 9.4592 16.32 9.48C18.18 9.48 20.352 10.512 20.352 13.872L20.4 20.4Z' fill='%23FDFAF5'/></svg>");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
 }
 
 .gh-footer-copyright {
@@ -2838,6 +3264,20 @@ body[class*=" gh-font-heading"]:not(.gh-font-heading-fira-sans):not(.gh-font-hea
         flex-direction: column;
         gap: 20px;
     }
+}
+
+/* Lixor footer addition */
+
+.gh-footer-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 40px;
+    text-align: center;
+}
+
+.gh-footer-info p {
+    color: var(--color-secondary-text);
 }
 
 /* 22. Lightbox
